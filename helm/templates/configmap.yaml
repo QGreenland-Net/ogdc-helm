@@ -32,3 +32,4 @@ data:
   VIZ_WORKFLOW_RESOURCES: {{ .Values.viz_workflow.resources | toJson | quote }}
   ACCESS_MODE: {{ lower .Values.auth.accessMode | quote }}
   OGDC_SCOPE_ADMIN: {{ .Values.auth.roleName.admin | quote }}
+  RELEASE_NAME: {{ .Release.Name | quote }}
