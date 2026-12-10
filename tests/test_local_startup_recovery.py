@@ -28,7 +28,7 @@ class LocalStartupRecoveryTest(unittest.TestCase):
         ).stdout
 
     def test_local_service_command_is_not_a_reload_supervisor(self):
-        self.assertIn("fastapi run --port 8000 --host 0.0.0.0 src/ogdc_runner/service/main.py", self.rendered)
+        self.assertIn("fastapi run --root-path /api --port 8000 --host 0.0.0.0 --forwarded-allow-ips='*' src/ogdc_runner/service/main.py", self.rendered)
         self.assertNotIn("fastapi dev", self.rendered)
 
     def test_service_readiness_probe_remains_version_endpoint(self):
