@@ -1,5 +1,7 @@
 ## NEXT_VERSION
 
+- Add `RELEASE_NAME` envvar to deployed configmap.
+
 ## v0.5.0
 
 - **BREAKING:** Replace the bundled MinIO subchart with an external S3-compatible
