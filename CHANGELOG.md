@@ -1,6 +1,9 @@
 ## NEXT_VERSION
 
 - Add `RELEASE_NAME` envvar to deployed configmap.
+- Add configurable `podSecurityContext` for the ogdc-service pod (default
+  `runAsUser: 1001`, `runAsGroup: 1004`, `fsGroup: 1004`) so the non-root
+  ogdc-runner image can read the mounted OIDC client secret.
 
 ## v0.5.0
 
