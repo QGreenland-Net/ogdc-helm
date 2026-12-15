@@ -324,6 +324,20 @@ resources:
     memory: "2Gi"
     cpu: "1000m"
 
+## Pod-level securityContext for the OGDC service pod. Any field of a Kubernetes
+## PodSecurityContext may be set. Defaults match the UID/GID baked into the
+## ogdc-runner image. fsGroup makes mounted volumes (e.g. the OIDC client secret,
+## mode 0440) readable by the service user. Set to null to omit it.
+##
+## @param podSecurityContext.runAsUser UID the OGDC service pod runs as
+## @param podSecurityContext.runAsGroup Primary GID the OGDC service pod runs as
+## @param podSecurityContext.fsGroup GID applied to mounted volumes (e.g. the OIDC secret)
+##
+podSecurityContext:
+  runAsUser: 1001
+  runAsGroup: 1004
+  fsGroup: 1004
+
 ## @param ogdc_service_command Command to start the OGDC FastAPI service
 ## Default to production fastapi run command
 ##

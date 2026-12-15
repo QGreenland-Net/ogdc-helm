@@ -25,6 +25,10 @@ spec:
       labels:
         app: ogdc-service
     spec:
+      {{- with .Values.podSecurityContext }}
+      securityContext:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
       containers:
       - name: ogdc-service
         image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
