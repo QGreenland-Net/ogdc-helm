@@ -1,5 +1,7 @@
 ## NEXT_VERSION
 
+## v0.6.0 (2026-12-17)
+
 - Add `RELEASE_NAME` envvar to deployed configmap.
 - Add configurable `podSecurityContext` for the ogdc-service pod (default
   `runAsUser: 1001`, `runAsGroup: 1004`, `fsGroup: 1004`) so the non-root
